@@ -1,0 +1,254 @@
+{
+  "generated_at_utc": "2026-12-10T16:15:33.187688+00:00",
+  "python_version": "3.14.3",
+  "packages": {
+    "tiktoken": "0.14.0",
+    "transformers": "5.27.0",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.3",
+    "regex": "2026.12.8"
+  },
+  "preprocessing": {
+    "nfc": true,
+    "lowercase": false,
+    "word_split": "str.split()",
+    "add_special_tokens": false,
+    "aggregation": "micro (corpus sum(tokens) / sum(denominator))"
+  },
+  "tokenizers": {
+    "gpt2": {
+      "info": {
+        "spec": "gpt2",
+        "backend": "tiktoken",
+        "class": "Encoding",
+        "vocab_size": 50257
+      },
+      "languages": {
+        "eng": {
+          "sentences": 1012,
+          "total_tokens": 27044,
+          "total_words": 21901,
+          "total_graphemes": 131966,
+          "total_codepoints": 131966,
+          "total_utf8_bytes": 132096,
+          "tok_per_sentence": 26.723320158102766,
+          "tok_per_word": 1.2348294598420164,
+          "tok_per_grapheme": 0.2049315732840277,
+          "tok_per_codepoint": 0.2049315732840277,
+          "tok_per_utf8_byte": 0.2047298934108527,
+          "ratio_vs_eng_sentence": 1.0,
+          "ratio_vs_eng_word": 1.0,
+          "ratio_vs_eng_grapheme": 1.0,
+          "ratio_vs_eng_utf8_byte": 1.0
+        },
+        "hin": {
+          "sentences": 1012,
+          "total_tokens": 200688,
+          "total_words": 25643,
+          "total_graphemes": 85956,
+          "total_codepoints": 131180,
+          "total_utf8_bytes": 337439,
+          "tok_per_sentence": 198.3083003952569,
+          "tok_per_word": 7.826229380337714,
+          "tok_per_grapheme": 2.3347759318721204,
+          "tok_per_codepoint": 1.5298673578289372,
+          "tok_per_utf8_byte": 0.5947386046070549,
+          "ratio_vs_eng_sentence": 7.420795740275107,
+          "ratio_vs_eng_word": 6.337903034269201,
+          "ratio_vs_eng_grapheme": 11.392953728199831,
+          "ratio_vs_eng_utf8_byte": 2.904991521748762
+        },
+        "kan": {
+          "sentences": 1012,
+          "total_tokens": 367366,
+          "total_words": 16100,
+          "total_graphemes": 90371,
+          "total_codepoints": 138027,
+          "total_utf8_bytes": 375341,
+          "tok_per_sentence": 363.0098814229249,
+          "tok_per_word": 22.81776397515528,
+          "tok_per_grapheme": 4.065087251441281,
+          "tok_per_codepoint": 2.6615517253870618,
+          "tok_per_utf8_byte": 0.9787526542530659,
+          "ratio_vs_eng_sentence": 13.584011240940688,
+          "ratio_vs_eng_word": 18.478473924710684,
+          "ratio_vs_eng_grapheme": 19.836315050425238,
+          "ratio_vs_eng_utf8_byte": 4.780702211810864
+        },
+        "tam": {
+          "sentences": 1012,
+          "total_tokens": 420171,
+          "total_words": 16775,
+          "total_graphemes": 99724,
+          "total_codepoints": 154131,
+          "total_utf8_bytes": 421635,
+          "tok_per_sentence": 415.1887351778656,
+          "tok_per_word": 25.047451564828613,
+          "tok_per_grapheme": 4.213338815129758,
+          "tok_per_codepoint": 2.7260641921482374,
+          "tok_per_utf8_byte": 0.9965278024831904,
+          "ratio_vs_eng_sentence": 15.536570034018638,
+          "ratio_vs_eng_word": 20.284138319823672,
+          "ratio_vs_eng_grapheme": 20.559734879360064,
+          "ratio_vs_eng_utf8_byte": 4.867524648602999
+        }
+      }
+    },
+    "FacebookAI/xlm-roberta-base": {
+      "info": {
+        "spec": "FacebookAI/xlm-roberta-base",
+        "backend": "transformers",
+        "class": "XLMRobertaTokenizer",
+        "vocab_size": 250002
+      },
+      "languages": {
+        "eng": {
+          "sentences": 1012,
+          "total_tokens": 30661,
+          "total_words": 21901,
+          "total_graphemes": 131966,
+          "total_codepoints": 131966,
+          "total_utf8_bytes": 132096,
+          "tok_per_sentence": 30.297430830039527,
+          "tok_per_word": 1.3999817359937903,
+          "tok_per_grapheme": 0.23234014821999607,
+          "tok_per_codepoint": 0.23234014821999607,
+          "tok_per_utf8_byte": 0.23211149467054262,
+          "ratio_vs_eng_sentence": 1.0,
+          "ratio_vs_eng_word": 1.0,
+          "ratio_vs_eng_grapheme": 1.0,
+          "ratio_vs_eng_utf8_byte": 1.0
+        },
+        "hin": {
+          "sentences": 1012,
+          "total_tokens": 38221,
+          "total_words": 25643,
+          "total_graphemes": 85956,
+          "total_codepoints": 131180,
+          "total_utf8_bytes": 337439,
+          "tok_per_sentence": 37.76778656126482,
+          "tok_per_word": 1.4905042311741996,
+          "tok_per_grapheme": 0.44465773186281354,
+          "tok_per_codepoint": 0.29136301265436804,
+          "tok_per_utf8_byte": 0.1132678795278554,
+          "ratio_vs_eng_sentence": 1.2465673004794362,
+          "ratio_vs_eng_word": 1.0646597686620183,
+          "ratio_vs_eng_grapheme": 1.9138221924597387,
+          "ratio_vs_eng_utf8_byte": 0.4879891006200577
+        },
+        "kan": {
+          "sentences": 1012,
+          "total_tokens": 41459,
+          "total_words": 16100,
+          "total_graphemes": 90371,
+          "total_codepoints": 138027,
+          "total_utf8_bytes": 375341,
+          "tok_per_sentence": 40.96739130434783,
+          "tok_per_word": 2.5750931677018634,
+          "tok_per_grapheme": 0.4587644266412898,
+          "tok_per_codepoint": 0.3003687684293653,
+          "tok_per_utf8_byte": 0.11045689120026855,
+          "ratio_vs_eng_sentence": 1.3521737712403379,
+          "ratio_vs_eng_word": 1.8393762586294806,
+          "ratio_vs_eng_grapheme": 1.9745378926370454,
+          "ratio_vs_eng_utf8_byte": 0.4758785916959876
+        },
+        "tam": {
+          "sentences": 1012,
+          "total_tokens": 41354,
+          "total_words": 16775,
+          "total_graphemes": 99724,
+          "total_codepoints": 154131,
+          "total_utf8_bytes": 421635,
+          "tok_per_sentence": 40.86363636363637,
+          "tok_per_word": 2.46521609538003,
+          "tok_per_grapheme": 0.4146845293008704,
+          "tok_per_codepoint": 0.2683042347094355,
+          "tok_per_utf8_byte": 0.09808009297140892,
+          "ratio_vs_eng_sentence": 1.3487492254003457,
+          "ratio_vs_eng_word": 1.7608916116538285,
+          "ratio_vs_eng_grapheme": 1.784816496321668,
+          "ratio_vs_eng_utf8_byte": 0.4225559492890393
+        }
+      }
+    },
+    "sarvamai/sarvam-2b-v0.5": {
+      "info": {
+        "spec": "sarvamai/sarvam-2b-v0.5",
+        "backend": "transformers",
+        "class": "LlamaTokenizer",
+        "vocab_size": 64128
+      },
+      "languages": {
+        "eng": {
+          "sentences": 1012,
+          "total_tokens": 31421,
+          "total_words": 21901,
+          "total_graphemes": 131966,
+          "total_codepoints": 131966,
+          "total_utf8_bytes": 132096,
+          "tok_per_sentence": 31.048418972332016,
+          "tok_per_word": 1.4346833477923382,
+          "tok_per_grapheme": 0.2380992073715957,
+          "tok_per_codepoint": 0.2380992073715957,
+          "tok_per_utf8_byte": 0.23786488614341086,
+          "ratio_vs_eng_sentence": 1.0,
+          "ratio_vs_eng_word": 1.0,
+          "ratio_vs_eng_grapheme": 1.0,
+          "ratio_vs_eng_utf8_byte": 1.0
+        },
+        "hin": {
+          "sentences": 1012,
+          "total_tokens": 35554,
+          "total_words": 25643,
+          "total_graphemes": 85956,
+          "total_codepoints": 131180,
+          "total_utf8_bytes": 337439,
+          "tok_per_sentence": 35.13241106719368,
+          "tok_per_word": 1.386499239558554,
+          "tok_per_grapheme": 0.4136302294197031,
+          "tok_per_codepoint": 0.2710321695380393,
+          "tok_per_utf8_byte": 0.10536422879394498,
+          "ratio_vs_eng_sentence": 1.131536233729035,
+          "ratio_vs_eng_word": 0.9664148132004676,
+          "ratio_vs_eng_grapheme": 1.7372180024697033,
+          "ratio_vs_eng_utf8_byte": 0.4429583134453059
+        },
+        "kan": {
+          "sentences": 1012,
+          "total_tokens": 38153,
+          "total_words": 16100,
+          "total_graphemes": 90371,
+          "total_codepoints": 138027,
+          "total_utf8_bytes": 375341,
+          "tok_per_sentence": 37.70059288537549,
+          "tok_per_word": 2.369751552795031,
+          "tok_per_grapheme": 0.42218189463434064,
+          "tok_per_codepoint": 0.27641693291892167,
+          "tok_per_utf8_byte": 0.10164890059972131,
+          "ratio_vs_eng_sentence": 1.2142516151618343,
+          "ratio_vs_eng_word": 1.6517592933949898,
+          "ratio_vs_eng_grapheme": 1.7731343976103688,
+          "ratio_vs_eng_utf8_byte": 0.42733882351359875
+        },
+        "tam": {
+          "sentences": 1012,
+          "total_tokens": 36386,
+          "total_words": 16775,
+          "total_graphemes": 99724,
+          "total_codepoints": 154131,
+          "total_utf8_bytes": 421635,
+          "tok_per_sentence": 35.95454545454545,
+          "tok_per_word": 2.1690611028315945,
+          "tok_per_grapheme": 0.3648670330111107,
+          "tok_per_codepoint": 0.23607191285335202,
+          "tok_per_utf8_byte": 0.08629738992256336,
+          "ratio_vs_eng_sentence": 1.1580153400591962,
+          "ratio_vs_eng_word": 1.5118744538084323,
+          "ratio_vs_eng_grapheme": 1.5324159917998865,
+          "ratio_vs_eng_utf8_byte": 0.3628000388024229
+        }
+      }
+    }
+  }
+}

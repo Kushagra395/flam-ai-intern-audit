@@ -1,0 +1,155 @@
+{
+  "generated_at_utc": "2026-12-10T16:15:31.102727+00:00",
+  "dataset": {
+    "name": "FLORES-200 (NLLB public release)",
+    "split": "devtest",
+    "source_url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "archive_filename": "flores200_dataset.tar.gz",
+    "archive_size_bytes": 25585843,
+    "archive_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "archive_doc_files": [
+      {
+        "archive_member": "./flores200_dataset/README",
+        "raw_path": "partA/data/raw/flores200_devtest/README"
+      }
+    ]
+  },
+  "preprocessing": {
+    "steps": [
+      "strip leading/trailing whitespace",
+      "Unicode NFC normalization"
+    ],
+    "lowercasing": false,
+    "whitespace_collapsing": false
+  },
+  "languages": {
+    "tam": {
+      "raw_line_count": 1012,
+      "processed_line_count": 1012,
+      "empty_lines_skipped": 0,
+      "lines_changed_by_strip": 0,
+      "lines_changed_by_nfc": 2,
+      "whitespace_words": 16775,
+      "unicode_codepoints": 154131,
+      "grapheme_clusters": 99724,
+      "utf8_bytes": 421635,
+      "avg_words_per_line": 16.576,
+      "avg_codepoints_per_line": 152.303,
+      "avg_graphemes_per_line": 98.542,
+      "avg_utf8_bytes_per_line": 416.635,
+      "processed_path": "partA/data/processed/tam.txt",
+      "flores_code": "tam_Taml",
+      "raw_path": "partA/data/raw/flores200_devtest/tam_Taml.devtest",
+      "archive_member": "./flores200_dataset/devtest/tam_Taml.devtest"
+    },
+    "kan": {
+      "raw_line_count": 1012,
+      "processed_line_count": 1012,
+      "empty_lines_skipped": 0,
+      "lines_changed_by_strip": 83,
+      "lines_changed_by_nfc": 7,
+      "whitespace_words": 16100,
+      "unicode_codepoints": 138027,
+      "grapheme_clusters": 90371,
+      "utf8_bytes": 375341,
+      "avg_words_per_line": 15.909,
+      "avg_codepoints_per_line": 136.39,
+      "avg_graphemes_per_line": 89.299,
+      "avg_utf8_bytes_per_line": 370.89,
+      "processed_path": "partA/data/processed/kan.txt",
+      "flores_code": "kan_Knda",
+      "raw_path": "partA/data/raw/flores200_devtest/kan_Knda.devtest",
+      "archive_member": "./flores200_dataset/devtest/kan_Knda.devtest"
+    },
+    "hin": {
+      "raw_line_count": 1012,
+      "processed_line_count": 1012,
+      "empty_lines_skipped": 0,
+      "lines_changed_by_strip": 18,
+      "lines_changed_by_nfc": 93,
+      "whitespace_words": 25643,
+      "unicode_codepoints": 131180,
+      "grapheme_clusters": 85956,
+      "utf8_bytes": 337439,
+      "avg_words_per_line": 25.339,
+      "avg_codepoints_per_line": 129.625,
+      "avg_graphemes_per_line": 84.937,
+      "avg_utf8_bytes_per_line": 333.438,
+      "processed_path": "partA/data/processed/hin.txt",
+      "flores_code": "hin_Deva",
+      "raw_path": "partA/data/raw/flores200_devtest/hin_Deva.devtest",
+      "archive_member": "./flores200_dataset/devtest/hin_Deva.devtest"
+    },
+    "eng": {
+      "raw_line_count": 1012,
+      "processed_line_count": 1012,
+      "empty_lines_skipped": 0,
+      "lines_changed_by_strip": 0,
+      "lines_changed_by_nfc": 0,
+      "whitespace_words": 21901,
+      "unicode_codepoints": 131966,
+      "grapheme_clusters": 131966,
+      "utf8_bytes": 132096,
+      "avg_words_per_line": 21.641,
+      "avg_codepoints_per_line": 130.401,
+      "avg_graphemes_per_line": 130.401,
+      "avg_utf8_bytes_per_line": 130.53,
+      "processed_path": "partA/data/processed/eng.txt",
+      "flores_code": "eng_Latn",
+      "raw_path": "partA/data/raw/flores200_devtest/eng_Latn.devtest",
+      "archive_member": "./flores200_dataset/devtest/eng_Latn.devtest"
+    }
+  },
+  "alignment_spot_checks": {
+    "seed": 42,
+    "samples": [
+      {
+        "line_index_0_based": 25,
+        "texts": {
+          "eng": "The announcement was made after Trump had a phone conversation with Turkish President Recep Tayyip Erdoğan.",
+          "hin": "तुर्की के राष्ट्रपति रजब तैयब इरदुगान के साथ ट्रंप की फ़ोन पर चर्चा होने के बाद घोषणा की गई थी.",
+          "kan": "ಟರ್ಕಿಯ ಅಧ್ಯಕ್ಷರಾದ ರಿಸೆಪ್ ತಯ್ಯಿಪ್ ಎರ್ಡೋಕನ್ ಅವರ ಜೊತೆಗೆ ಟ್ರಂಪ್ ಅವರು ಫೋನ್ ಸಂಭಾಷಣೆ ನಡೆಸಿದ ನಂತರ ಈ ಘೋಷಣೆ ಮಾಡಲಾಗಿದೆ.",
+          "tam": "இந்த அறிவிப்பு ட்ரம்ப், துருக்கியின் ஜனாதிபதி ரெஸெப் டய்யிப் ஏர்டோகனுடன் நடத்திய தொலைபேசி உரையாடலின் பின்னர் செய்யப்பட்டது."
+        }
+      },
+      {
+        "line_index_0_based": 114,
+        "texts": {
+          "eng": "The outbreak has prompted the Indian government to undertake such measures as deployment of pig catchers in seriously affected areas, distributing thousands of mosquito curtains and spraying pesticides.",
+          "hin": "प्रकोप ने भारत सरकार को गंभीर रूप से प्रभावित क्षेत्रों में सुअर पकड़ने वालों की तैनाती, हज़ारों मच्छरदानी वितरित करने और कीटनाशकों के छिड़काव जैसे उपाय करने के लिए मजबूर कर दिया है.",
+          "kan": "ಸಾಂಕ್ರಾಮಿಕ ರೋಗವು ತೀವ್ರವಾಗಿ ಪೀಡಿತ ಪ್ರದೇಶಗಳಲ್ಲಿ ಹಂದಿ ಹಿಡಿಯುವವರನ್ನು ನಿಯೋಜಿಸುವುದು, ಸಾವಿರಾರು ಸೊಳ್ಳೆ ಪರದೆಗಳನ್ನು ವಿತರಿಸುವುದು ಮತ್ತು ಕೀಟನಾಶಕಗಳನ್ನು ಸಿಂಪಡಿಸುವುದು ಮುಂತಾದ ಕೆಲವು ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಭಾರತ ಸರ್ಕಾರವನ್ನು ಪ್ರೇರೇಪಿಸಿತು.",
+          "tam": "இந்த தீவிர நோய் தொற்று இந்திய அரசை தீவிரமாக பாதிக்கப்பட்ட பகுதிகளில் பன்றி பிடிபதற்கு ஆட்களை அனுப்புதல், ஆயிரக்கணக்கான கொசு வலைகளை விநியோகித்தல் மற்றும் பூச்சிக்கொல்லிகளை தெளித்தல் போன்ற பல்வேறு நடவடிக்கைகளை மேற்கொள்ளத் தூண்டியது."
+        }
+      },
+      {
+        "line_index_0_based": 281,
+        "texts": {
+          "eng": "Although three people were inside the house when the car impacted it, none of them were hurt.",
+          "hin": "हालांकि तीन लोग घर के अन्दर थे फिर भी जब कार टकराई तब किसी को भी चोट नहीं आई।",
+          "kan": "ಮನೆಯೊಳಗೆ 3 ಜನರು  ಇದ್ದರೂ, ಕಾರ್  ಡಿಕ್ಕಿ ಹೊಡೆದಾಗ, ಯಾರಿಗೂ ಗಾಯವಾಗಲಿಲ್ಲ.",
+          "tam": "கார் மோதிய போது, வீட்டினுள் மூன்று பேர்கள் இருந்த போதிலும், யாருக்கும் காயம் ஏற்படவில்லை."
+        }
+      },
+      {
+        "line_index_0_based": 654,
+        "texts": {
+          "eng": "Content theories are centered on finding what makes people tick or appeals to them.",
+          "hin": "सामग्री के सिद्धांत यह खोजने पर केंद्रित है कि लोगों को क्या टिक करता है या उन्हें क्या आाकर्षित करता है।",
+          "kan": "ವಿಷಯ ಸಿದ್ದಾಂತಗಳು ಮನುಷ್ಯನಿಗೆ ಯಾವ ವಿಷಯ ಇಷ್ಟವಾಗುತ್ತದೆ ಅಥವಾ ಕೆಣಕುತ್ತದೆ ಎಂಬುದನ್ನು ಕಂಡುಹಿಡಿಯಲು ಪ್ರಯತ್ನಿಸುತ್ತವೆ.",
+          "tam": "உள்ளடக்க கோட்பாடுகள், மக்களுக்கு எது விருப்பமாக உள்ளது அல்லது மக்கள் எதைத் தேர்ந்தெடுக்கிறார்கள் என்பதைச் சுற்றி அமைகின்றன."
+        }
+      },
+      {
+        "line_index_0_based": 759,
+        "texts": {
+          "eng": "Since Montevideo is south of the Equator, it is summer there when it's winter in the Northern Hemisphere and vice versa.",
+          "hin": "चूँकि मोंटेवीडियो भूमध्य रेखा के दक्षिण में है, इसलिए उत्तरी गोलार्ध में सर्दियों के दौरान वहाँ गर्मी होती है और इसके विपरीत भी होता है।",
+          "kan": "ಮಾಂಟೆವಿಡಿಯೊ ಸಮಭಾಜಕದ ದಕ್ಷಿಣದಲ್ಲಿರುವುದರಿಂದ, ಹೀಗಾಗಿ ಇಲ್ಲಿ ಬೇಸಿಗೆ ಕಾಲವಿದ್ದರೆ ಉತ್ತರ ಗೋಳಾರ್ಧದಲ್ಲಿ ಚಳಿಗಾಲವಿರುತ್ತದೆ ಹಾಗೂ ಅಲ್ಲಿ ಚಳಿ ಇದ್ದರೆ ಇಲ್ಲಿ ಬೇಸಿಗೆ ಕಾಲವಿರುತ್ತದೆ.",
+          "tam": "மான்டெவீடியோ பூமத்திய ரேகைக்கு தெற்கே இருப்பதால், வடக்கு அரைக்கோளத்தில் குளிர்காலமாக இருப்பின் அங்கு கோடை காலமாக இருக்கும்."
+        }
+      }
+    ]
+  }
+}

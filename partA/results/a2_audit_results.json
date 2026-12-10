@@ -1,0 +1,164 @@
+{
+  "H1_lowercasing": {
+    "synthetic_eng_sentence": {
+      "orig_lower": {
+        "lines": 1,
+        "total_tokens": 11,
+        "total_words": 8,
+        "total_chars": 47,
+        "fertility": 1.375,
+        "tok_per_char": 0.23404255319148937,
+        "tok_per_line": 11.0
+      },
+      "no_lower": {
+        "lines": 1,
+        "total_tokens": 10,
+        "total_words": 8,
+        "total_chars": 47,
+        "fertility": 1.25,
+        "tok_per_char": 0.2127659574468085,
+        "tok_per_line": 10.0
+      }
+    },
+    "corpus_sample": {
+      "eng_orig": 1.2652056277056276,
+      "eng_no_lower": 1.2293290043290042,
+      "hin_orig": 7.44845238095238,
+      "hin_no_lower": 7.44845238095238,
+      "ratio_orig": 5.887147684016937,
+      "ratio_no_lower": 6.058957654723128
+    },
+    "flores_devtest": {
+      "eng_orig": 1.2873650861783383,
+      "eng_no_lower": 1.2444278318059754,
+      "hin_orig": 7.865102262246349,
+      "hin_no_lower": 7.864744848400067,
+      "ratio_orig": 6.109457485439992,
+      "ratio_no_lower": 6.319968621230818
+    }
+  },
+  "H2_split_space": {
+    "synthetic_double_space": {
+      "split_space_words": 8,
+      "split_ws_words": 7,
+      "fert_split_space": 1.25,
+      "fert_split_ws": 1.4285714285714286
+    },
+    "corpus_sample": {
+      "eng_orig": 1.2652056277056276,
+      "eng_split_ws": 1.2830627705627706,
+      "hin_orig": 7.44845238095238,
+      "hin_split_ws": 7.598452380952381
+    },
+    "flores_devtest": {
+      "eng": {
+        "orig": 1.2873650861783383,
+        "split_ws": 1.2873650861783383
+      },
+      "hin": {
+        "orig": 7.865102262246349,
+        "split_ws": 7.866883101778983
+      },
+      "kan": {
+        "orig": 22.569814271755327,
+        "split_ws": 23.019266063108855
+      },
+      "tam": {
+        "orig": 25.12700532444815,
+        "split_ws": 25.252269044440176
+      }
+    }
+  },
+  "H3_macro_vs_micro": {
+    "corpus_sample": {
+      "eng_macro": 1.2652056277056276,
+      "eng_micro": 1.2531645569620253,
+      "hin_macro": 7.44845238095238,
+      "hin_micro": 7.403225806451613,
+      "ratio_macro": 5.887147684016937,
+      "ratio_micro": 5.907624633431085
+    },
+    "flores_devtest": {
+      "eng": {
+        "macro": 1.2873650861783383,
+        "micro": 1.2782064745902013
+      },
+      "hin": {
+        "macro": 7.865102262246349,
+        "micro": 7.8247105150298255
+      },
+      "kan": {
+        "macro": 22.569814271755327,
+        "micro": 22.297020088608363
+      },
+      "tam": {
+        "macro": 25.12700532444815,
+        "micro": 24.900385185185186
+      }
+    }
+  },
+  "H4_conceptual_metrics": {
+    "eng": {
+      "tok_per_word_micro": 1.2348294598420164,
+      "tok_per_codepoint_micro": 0.2049315732840277,
+      "tok_per_grapheme_micro": 0.2049315732840277,
+      "tok_per_parallel_sentence": 26.723320158102766,
+      "ratio_vs_eng_word": 1.0,
+      "ratio_vs_eng_codepoint": 1.0,
+      "ratio_vs_eng_grapheme": 1.0,
+      "ratio_vs_eng_sentence": 1.0
+    },
+    "hin": {
+      "tok_per_word_micro": 7.826229380337714,
+      "tok_per_codepoint_micro": 1.5298673578289372,
+      "tok_per_grapheme_micro": 2.3347759318721204,
+      "tok_per_parallel_sentence": 198.3083003952569,
+      "ratio_vs_eng_word": 6.337903034269201,
+      "ratio_vs_eng_codepoint": 7.465259419584882,
+      "ratio_vs_eng_grapheme": 11.392953728199831,
+      "ratio_vs_eng_sentence": 7.420795740275107
+    },
+    "kan": {
+      "tok_per_word_micro": 22.81776397515528,
+      "tok_per_codepoint_micro": 2.6615517253870618,
+      "tok_per_grapheme_micro": 4.065087251441281,
+      "tok_per_parallel_sentence": 363.0098814229249,
+      "ratio_vs_eng_word": 18.478473924710684,
+      "ratio_vs_eng_codepoint": 12.987514235779804,
+      "ratio_vs_eng_grapheme": 19.836315050425238,
+      "ratio_vs_eng_sentence": 13.584011240940688
+    },
+    "tam": {
+      "tok_per_word_micro": 25.047451564828613,
+      "tok_per_codepoint_micro": 2.7260641921482374,
+      "tok_per_grapheme_micro": 4.213338815129758,
+      "tok_per_parallel_sentence": 415.1887351778656,
+      "ratio_vs_eng_word": 20.284138319823672,
+      "ratio_vs_eng_codepoint": 13.302314272335243,
+      "ratio_vs_eng_grapheme": 20.559734879360064,
+      "ratio_vs_eng_sentence": 15.536570034018638
+    }
+  },
+  "S2_nfc_normalization": {
+    "hin_raw_no_nfc": {
+      "lines": 1012,
+      "total_tokens": 200475,
+      "total_words": 25649,
+      "total_chars": 131058,
+      "fertility": 7.856388053004132,
+      "tok_per_char": 1.5289982057455178,
+      "tok_per_line": 198.09782608695653
+    },
+    "hin_with_nfc": {
+      "lines": 1012,
+      "total_tokens": 200696,
+      "total_words": 25649,
+      "total_chars": 131180,
+      "fertility": 7.865102262246349,
+      "tok_per_char": 1.5292604763997875,
+      "tok_per_line": 198.31620553359684
+    },
+    "token_diff": 221,
+    "fertility_diff": 0.008714209242217663
+  }
+}
