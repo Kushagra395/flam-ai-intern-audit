@@ -28,11 +28,11 @@ This is a chronological log of my work on the FLAM AI Intern Assignment. Each ex
 
 **Experiment:**
 - Checked `openlanguagedata/flores_plus` and `ai4bharat/IN22-Gen` first; both are gated on HuggingFace and require user authentication/terms approval.
-- Selected Meta's public FLORES-200 archive (`https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz`, `CC-BY-SA-4.0`) and wrote `partA/scripts/prepare_corpus.py` to download it to `partA/data/raw/`, verify SHA-256, extract the 4 `devtest` files, apply only `strip()` + `NFC` normalization into `partA/data/processed/`, and compute exact counts + deterministic spot-checks (`seed=42`).
+- Selected Meta's public FLORES-200 archive (`https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz`, `CC-BY-SA-4.0`) and wrote `partA-tokenizer-audit/scripts/a1-prepare-corpus.py` to download it to `partA-tokenizer-audit/data/raw/`, verify SHA-256, extract the 4 `devtest` files, apply only `strip()` + `NFC` normalization into `partA-tokenizer-audit/data/processed/`, and compute exact counts + deterministic spot-checks (`seed=42`).
 
 **Command:**
 ```bash
-python3 partA/scripts/prepare_corpus.py
+python3 partA-tokenizer-audit/scripts/a1-prepare-corpus.py
 ```
 
 **Result:**
@@ -60,11 +60,11 @@ python3 partA/scripts/prepare_corpus.py
 **Goal:** Isolate and measure every suspected bug, conceptual flaw, and suspicious-but-harmless pattern in `starter_kit_original/fertility.py` without modifying the original file.
 
 **Experiment:**
-- Wrote `partA/scripts/audit_fertility.py` to run the untouched `starter_kit_original/fertility.py` via subprocess and compare single-variable changes on synthetic edge cases, `corpus_sample/`, and FLORES-200 `devtest` using `gpt2`.
+- Wrote `partA-tokenizer-audit/scripts/a2-audit-fertility.py` to run the untouched `starter_kit_original/fertility.py` via subprocess and compare single-variable changes on synthetic edge cases, `corpus_sample/`, and FLORES-200 `devtest` using `gpt2`.
 
 **Command:**
 ```bash
-python3 partA/scripts/audit_fertility.py
+python3 partA-tokenizer-audit/scripts/a2-audit-fertility.py
 ```
 
 **Results & Interpretation:**
@@ -89,11 +89,11 @@ python3 partA/scripts/audit_fertility.py
 **Experiment:**
 - Created `.venv` with `tiktoken==0.14.0`, `transformers==5.27.0`, `tokenizers==0.23.3`, `sentencepiece==0.2.3`, `protobuf==7.37.0`, `regex==2026.12.8`.
 - Selected `FacebookAI/xlm-roberta-base` (250,002 vocab, SentencePiece Unigram, 100 languages, MIT) and `sarvamai/sarvam-2b-v0.5` (64,128 vocab, Indic-specialized SentencePiece BPE for English + 10 Indian languages, ungated) alongside `gpt2` (50,257 vocab).
-- Wrote and ran `partA/scripts/benchmark_tokenizers.py` on FLORES-200 `devtest` (`eng`, `hin`, `kan`, `tam`) with `NFC`, `lowercase=False`, `str.split()`, `add_special_tokens=False`, and micro-averaging.
+- Wrote and ran `partA-tokenizer-audit/scripts/a3-benchmark-tokenizers.py` on FLORES-200 `devtest` (`eng`, `hin`, `kan`, `tam`) with `NFC`, `lowercase=False`, `str.split()`, `add_special_tokens=False`, and micro-averaging.
 
 **Command:**
 ```bash
-.venv/bin/python partA/scripts/benchmark_tokenizers.py
+.venv/bin/python partA-tokenizer-audit/scripts/a3-benchmark-tokenizers.py
 ```
 
 **Result:**
@@ -106,9 +106,9 @@ python3 partA/scripts/audit_fertility.py
 - `tokens per parallel sentence` is the primary comparison metric for this parallel corpus because parallel sentences provide approximately equivalent semantic content across languages; however, actual production serving cost must be estimated using FLAM's deployed tokenizer and real input/output traffic. Meanwhile, `tok/word` penalizes agglutinative Kannada/Tamil (`1.65x`/`1.51x` vs `1.21x`/`1.16x`), `tok/byte` makes Indic look artificially cheaper (`0.086–0.105` vs `0.238`), and `tok/grapheme` reflects script density rather than cost.
 
 **Revision (A3 Verification Pass):**
-- Reconciled the 8-token `gpt2` Hindi difference between A2 (`200,696` in `S2_nfc_normalization`) and A3 (`200,688` in `benchmark_tokenizers.py`): both used identical NFC-normalized Hindi text (`proc == raw_nfc`), but A2's NFC check kept `lowercase=True` while A3 used `lowercase=False`. Fourteen FLORES Hindi lines contain embedded Latin acronyms (`GMT`, `USAF`, `DNA`, `pH`, etc.), producing the exact `+8` token delta.
+- Reconciled the 8-token `gpt2` Hindi difference between A2 (`200,696` in `S2_nfc_normalization`) and A3 (`200,688` in `a3-benchmark-tokenizers.py`): both used identical NFC-normalized Hindi text (`proc == raw_nfc`), but A2's NFC check kept `lowercase=True` while A3 used `lowercase=False`. Fourteen FLORES Hindi lines contain embedded Latin acronyms (`GMT`, `USAF`, `DNA`, `pH`, etc.), producing the exact `+8` token delta.
 - Verified HuggingFace commit SHAs (`FacebookAI/xlm-roberta-base`: `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`; `sarvamai/sarvam-2b-v0.5`: `72d6af25388ac29ae41475001d89bd4d9138ec40`), `0` `<unk>` tokens across all 4 languages, max sequence length `<= 125` (zero truncation), and `add_special_tokens=False`.
-- Clarified in `partA/a3_analysis.md` that Sarvam's `1.13x–1.21x` ratios are benchmark results on FLORES-200, not FLAM's actual production cost ratios (which require benchmarking `FLM-4B-Instruct`'s own 128k tokenizer on real traffic).
+- Clarified in `partA-tokenizer-audit/a3-multilingual-tokenizer-benchmark.md` that Sarvam's `1.13x–1.21x` ratios are benchmark results on FLORES-200, not FLAM's actual production cost ratios (which require benchmarking `FLM-4B-Instruct`'s own 128k tokenizer on real traffic).
 
 **Next:** Wait for approval to begin Chunk A4 (recommendation memo).
 
@@ -116,10 +116,10 @@ python3 partA/scripts/audit_fertility.py
 
 ## 2026-12-10 — Chunk A4: Recommendation Memo
 
-**Goal:** Synthesize A1–A3 evidence into a <=1-page memo (`partA/memo.md`) for leadership and serving engineering.
+**Goal:** Synthesize A1–A3 evidence into a <=1-page memo (`partA-tokenizer-audit/a4-tokenizer-recommendation.md`) for leadership and serving engineering.
 
 **Actions:**
-- Wrote `partA/memo.md` (~450 words, fits within 1 page) separating measured FLORES-200 facts from recommendations and assumptions.
+- Wrote `partA-tokenizer-audit/a4-tokenizer-recommendation.md` (~450 words, fits within 1 page) separating measured FLORES-200 facts from recommendations and assumptions.
 - Highlighted the `gpt2` vs `xlm-roberta-base` vs `sarvam-2b-v0.5` headline `tok/sent` numbers (`7.42x–15.54x` vs `1.25x–1.35x` vs `1.13x–1.21x`).
 - Explicitly noted that `FLM-4B-Instruct`'s actual 128k tokenizer has not been tested here, recommended benchmarking it on FLORES-200 + 1,000 sampled production turns per language, and selected **p50/p95 total tokens per completed turn by detected language** as the production monitoring metric.
 
@@ -133,11 +133,11 @@ python3 partA/scripts/audit_fertility.py
 
 **Method:**
 - Derived `KV bytes/token = 2 (K,V) * 28 layers * 8 KV_heads * 128 head_dim * 2 bytes (fp16) = 114,688 bytes/token` (`112 KiB/token`), and `469,762,048 bytes` (`448 MiB`, `0.4375 GiB`, `0.4698 GB`) per 4,096-token sequence.
-- Evaluated both decimal-GB (`24e9` VRAM, `8.4e9` weights, `1.6e9` overhead -> `12.08e9` bytes KV budget) and binary-GiB (`24 GiB` VRAM -> `28` or `29` sequences) interpretations in `partB/scripts/calculate_kv_cache.py`.
+- Evaluated both decimal-GB (`24e9` VRAM, `8.4e9` weights, `1.6e9` overhead -> `12.08e9` bytes KV budget) and binary-GiB (`24 GiB` VRAM -> `28` or `29` sequences) interpretations in `partB-serving-capacity-throughput/scripts/b1-calculate-kv-cache.py`.
 
 **Command:**
 ```bash
-python3 partB/scripts/calculate_kv_cache.py
+python3 partB-serving-capacity-throughput/scripts/b1-calculate-kv-cache.py
 ```
 
 **Result:**
@@ -158,11 +158,11 @@ python3 partB/scripts/calculate_kv_cache.py
 **Hypothesis:** The throughput drop at `batch=32` and `batch=48` in the `prompt_len=3584, gen_len=512` sweep is driven by KV-cache saturation (`kv_cache_util = 0.97`) and scheduler preemption (`preempted_seqs = 7, 23`), and `reported_tok_s` includes both prompt and generated tokens.
 
 **Method:**
-- Wrote `partB/scripts/analyze_b2.py` to compare `reported_tok_s` against `(num_requests * (prompt_len + gen_len)) / wall_clock_s` and `(num_requests * gen_len) / wall_clock_s` across all 13 rows of `bench_log.csv`, and to inspect latency/preemption columns across the `3584/512` sweep.
+- Wrote `partB-serving-capacity-throughput/scripts/b2-throughput-anomaly.py` to compare `reported_tok_s` against `(num_requests * (prompt_len + gen_len)) / wall_clock_s` and `(num_requests * gen_len) / wall_clock_s` across all 13 rows of `bench_log.csv`, and to inspect latency/preemption columns across the `3584/512` sweep.
 
 **Command:**
 ```bash
-python3 partB/scripts/analyze_b2.py
+python3 partB-serving-capacity-throughput/scripts/b2-throughput-anomaly.py
 ```
 
 **Result:**
@@ -182,11 +182,11 @@ python3 partB/scripts/analyze_b2.py
 **Hypothesis:** `REPORT_v0.md`'s two claims (longer prompts improve throughput; batch 48 reaches ~3,200 tok/s) both stem from reading `reported_tok_s` (combined input+output tokens/s) as if it were generated output goodput, and linearly extrapolating past the 25-sequence KV-cache ceiling.
 
 **Method:**
-- Wrote `partB/scripts/analyze_b3.py` to compare batch 16 (`512/256` vs `3584/512`), batch 24 vs batch 48, and derive honest output goodput for `batch=24 (3584/512)` via two independent methods: `(24 * 512) / wall_clock_s` and `reported_tok_s * (512 / (3584 + 512))`.
+- Wrote `partB-serving-capacity-throughput/scripts/b3-goodput-reconciliation.py` to compare batch 16 (`512/256` vs `3584/512`), batch 24 vs batch 48, and derive honest output goodput for `batch=24 (3584/512)` via two independent methods: `(24 * 512) / wall_clock_s` and `reported_tok_s * (512 / (3584 + 512))`.
 
 **Command:**
 ```bash
-python3 partB/scripts/analyze_b3.py
+python3 partB-serving-capacity-throughput/scripts/b3-goodput-reconciliation.py
 ```
 
 **Result:**
@@ -198,6 +198,7 @@ python3 partB/scripts/analyze_b3.py
 
 **Interpretation:**
 - `reported_tok_s` includes parallel prefill tokens, which inflates long-prompt numbers (`8x` higher than output goodput at `3584/512`). Capacity planning should use `~200.9 output tok/s` at `batch=24` rather than extrapolating `reported_tok_s` linearly.
+- *Documentation note:* Qualified `partB-serving-capacity-throughput/b3-throughput-vs-output-goodput.md` to state that lower output goodput (`163.9` vs `294.5 tok/s`) and higher ITL (`77.20` vs `48.33 ms`) in the `3584/512` sweep are consistent with additional KV-cache/decode overhead, without claiming KV-cache size is the sole cause since `prompt_len` and `gen_len` both differ between sweeps.
 
 **Next:** Wait for review before starting B4.
 
@@ -214,3 +215,21 @@ python3 partB/scripts/analyze_b3.py
 - A zero recomputation count (if properly instrumented) weakens the recomputation hypothesis without automatically proving CPU-GPU swapping; a secondary diagnostic (**KV-cache CPU-GPU swap bytes**, in `bytes`/`GB`) is needed to test for swapping, and if both are `0`, the cause remains unresolved by these counters.
 
 **Next:** Wait for review of B4 (and Part B overall) before starting Part C.
+
+---
+
+## 2026-12-11 — Part C: Decision Memo (Conversational Indian Languages)
+
+**Goal:** Evaluate three paths — (a) SFT on synthetic pairs, (b) $\le 1$B inference-time rewriter, (c) prompt engineering only — under tight constraints (1× A100-80GB for 2 weeks, 1 Hindi+Kannada reviewer at 10 h/week, 3-week launch review, \$0 API budget).
+
+**Analysis & Arithmetic:**
+- **Option comparison:** SFT (a) and a $\le 1$B rewriter (b) may be technically possible on 1× A100-80GB in 2 weeks, but carry higher delivery risk under a \$0 API budget and 10 h/week of Hindi+Kannada review (plus extra latency, deployment complexity, and semantic-preservation risk for the rewriter; if production serves on Part B's 24 GB L4, extra VRAM is also a risk). Prompt engineering (c) is preferred for lowest implementation risk, Day-1 feedback, and instant rollback.
+- **Eval token estimate (not measured runtime):** `50 prompts/lang * 6 langs * 2 configs * (150 in + 100 out) = 150,000 tokens`.
+- **Reviewer capacity:** `100 blind pairs (50 Hin + 50 Kan) * 2 min = 3.33 h` + `1.5 h` calibration (Day 1) + `1.0 h` failure review (Day 3) = `5.83 h` out of Week 1's `10 h` budget (meeting the Day-3 gate assumes the reviewer can schedule those `5.83 h` within Days 1–3).
+- **Threshold check:** At $N = 50$, `>= 70%` (`>= 35/50`, where ties count as non-wins, making the test conservative) has one-sided binomial $p = 0.0033$ under 50 independent trials, no ties, and $50\%$ null probability; because there is only one reviewer, this is an internal decision gate rather than population-wide statistical proof. `>= 95%` meaning preservation requires `>= 48/50` intact with `0` critical errors.
+
+**Decision & Revisions:**
+- Recommend **(c) Prompt engineering only**, gating **Hindi and Kannada** on passing Day 1–3 human evaluation and keeping **Tamil, Telugu, Bengali, and Marathi** strictly provisional until native-speaker validation is staffed.
+- Revised `partC-product-decision/c1-conversational-indic-language-strategy.md` to avoid claiming SFT/rewriter are impossible, separate A100-80GB (dev/training) from unconfirmed serving hardware (L4 from Part B labeled as an assumption), state that no fine-tuning/training is required on the provided GPU allocation (whose monetary cost is unspecified), qualify the single-reviewer binomial gate, structure the Day 1–3 schedule, and verify `<= 1` page via PDF rendering.
+
+**Next:** Wait for review of Part C before committing/pushing.

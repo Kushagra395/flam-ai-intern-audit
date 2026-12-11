@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-benchmark_tokenizers.py -- Corrected multi-tokenizer, multi-denominator
+a3-benchmark-tokenizers.py -- Corrected multi-tokenizer, multi-denominator
 evaluation on the FLORES-200 devtest parallel corpus.
 
 Usage:
-    python partA/scripts/benchmark_tokenizers.py
+    python partA-tokenizer-audit/scripts/a3-benchmark-tokenizers.py
 """
 
 import argparse
@@ -22,8 +22,8 @@ import tokenizers
 import transformers
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = REPO_ROOT / "partA" / "data" / "processed"
-RESULTS_DIR = REPO_ROOT / "partA" / "results"
+DATA_DIR = REPO_ROOT / "partA-tokenizer-audit" / "data" / "processed"
+RESULTS_DIR = REPO_ROOT / "partA-tokenizer-audit" / "results"
 
 LANGS = ["eng", "hin", "kan", "tam"]
 DEFAULT_TOKENIZERS = [

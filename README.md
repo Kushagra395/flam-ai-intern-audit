@@ -1,85 +1,75 @@
 # FLAM AI Intern Assignment — The Audit
 
-This repository contains my work for the **FLAM AI Team Intern Assignment (The Audit)**. The goal is to audit the previous intern's report (`REPORT_v0.md`), verify every claim with reproducible experiments, reconcile the serving capacity numbers, and write a practical decision memo for conversational Indian-language responses.
+This repository contains my audit of `REPORT_v0.md`, the serving capacity reconciliation, and a product decision memo for conversational Indian-language responses.
 
-## Repository Structure
+## How to Review This Repository
 
-```text
-flam-ai-intern-audit/
-├── README.md                 # Project overview, setup, and reproduction commands
-├── NOTEBOOK.md               # Chronological engineering lab notebook
-├── AI_USAGE.md               # Honest log of how AI tools were used
-├── requirements.txt          # Pinned Python dependencies for Part A
-├── starter_kit_original/     # Unmodified copy of the original starter kit
-├── partA/
-│   ├── data/                 # Processed FLORES-200 corpus, metadata, and notes
-│   ├── scripts/              # Corpus prep, A2 audit, and A3 benchmark scripts
-│   ├── results/              # Measured JSON/CSV outputs
-│   ├── audit_findings.md     # Part A2 evidence-backed audit findings
-│   ├── a3_analysis.md        # Part A3 multi-tokenizer & denominator analysis
-│   └── memo.md               # Part A4 recommendation memo (<= 1 page)
-├── partB/
-│   ├── calculations/         # b1_kv_cache.md
-│   ├── scripts/              # calculate_kv_cache.py, analyze_b2.py, analyze_b3.py
-│   ├── analysis_b2.md        # Part B2 long-context throughput anomaly
-│   ├── analysis_b3.md        # Part B3 goodput reconciliation
-│   └── analysis_b4.md        # Part B4 serving-stack counter selection
-└── partC/                    # Pending Part C decision memo
-```
+1. **Start with the executive memos:** [partC-product-decision/c1-conversational-indic-language-strategy.md](partC-product-decision/c1-conversational-indic-language-strategy.md) (Part C decision memo) and [partA-tokenizer-audit/a4-tokenizer-recommendation.md](partA-tokenizer-audit/a4-tokenizer-recommendation.md) (Part A tokenizer recommendation).
+2. **Inspect the technical evidence:** [partA-tokenizer-audit/a2-fertility-code-audit.md](partA-tokenizer-audit/a2-fertility-code-audit.md), [partA-tokenizer-audit/a3-multilingual-tokenizer-benchmark.md](partA-tokenizer-audit/a3-multilingual-tokenizer-benchmark.md), [partB-serving-capacity-throughput/calculations/b1-kv-cache-capacity.md](partB-serving-capacity-throughput/calculations/b1-kv-cache-capacity.md), and [partB-serving-capacity-throughput/b2-long-context-throughput-anomaly.md](partB-serving-capacity-throughput/b2-long-context-throughput-anomaly.md)–[partB-serving-capacity-throughput/b4-serving-stack-monitoring-counter.md](partB-serving-capacity-throughput/b4-serving-stack-monitoring-counter.md).
+3. **Check process & transparency:** [NOTEBOOK.md](NOTEBOOK.md) (chronological lab log) and [AI_USAGE.md](AI_USAGE.md) (AI tool usage and corrections).
+4. **Compare against baseline:** [starter_kit_original/](starter_kit_original/) preserves FLAM's original files unmodified.
 
-## Environment Setup
+---
+
+## Deliverables & Navigation
+
+### Part A — Tokenizer Audit (FLORES-200 Corpus, fertility.py Audit, Multilingual Tokenizer Benchmark & Recommendation)
+Investigates tokenizer fertility, multilingual tokenization behaviour across English, Hindi, Kannada, and Tamil, measurement/metric limitations in `fertility.py`, and routing/cost assumptions.
+
+- **A1 — Multilingual Evaluation Corpus (FLORES-200):** 1,012 parallel `devtest` sentences per language (`eng`, `hin`, `kan`, `tam`). See [a1-corpus-and-preprocessing.md](partA-tokenizer-audit/a1-corpus-and-preprocessing.md), [corpus_metadata.json](partA-tokenizer-audit/data/corpus_metadata.json), and [a1-prepare-corpus.py](partA-tokenizer-audit/scripts/a1-prepare-corpus.py).
+- **A2 — `fertility.py` Code Audit:** Isolated experiments separating code bugs from metric-definition and conceptual flaws. See [a2-fertility-code-audit.md](partA-tokenizer-audit/a2-fertility-code-audit.md), [a2-audit-fertility.py](partA-tokenizer-audit/scripts/a2-audit-fertility.py), and [a2_audit_results.json](partA-tokenizer-audit/results/a2_audit_results.json).
+- **A3 — Multilingual Tokenizer Benchmark and Comparison:** Cross-language comparison across `gpt2`, `FacebookAI/xlm-roberta-base`, and `sarvamai/sarvam-2b-v0.5` using four denominators. See [a3-multilingual-tokenizer-benchmark.md](partA-tokenizer-audit/a3-multilingual-tokenizer-benchmark.md), [a3-benchmark-tokenizers.py](partA-tokenizer-audit/scripts/a3-benchmark-tokenizers.py), [a3_tokenizer_comparison.csv](partA-tokenizer-audit/results/a3_tokenizer_comparison.csv), and [a3_tokenizer_comparison.json](partA-tokenizer-audit/results/a3_tokenizer_comparison.json).
+- **A4 — Tokenizer Recommendation Memo:** $\le 1$-page summary and production monitoring metric in [partA-tokenizer-audit/a4-tokenizer-recommendation.md](partA-tokenizer-audit/a4-tokenizer-recommendation.md).
+
+### Part B — Serving Capacity & Throughput Audit (KV-Cache Capacity, Long-Context Preemption, Output Goodput & Monitoring Metrics)
+Investigates GPU KV-cache capacity, preemption behaviour, combined throughput vs. output goodput reporting, and how to verify the suspected serving bottleneck.
+
+- **B1 — KV-Cache Memory and Concurrent Sequence Capacity:** Exact per-token and 4,096-token sequence memory arithmetic checked against `bench_log.csv`. See [b1-kv-cache-capacity.md](partB-serving-capacity-throughput/calculations/b1-kv-cache-capacity.md) and [b1-calculate-kv-cache.py](partB-serving-capacity-throughput/scripts/b1-calculate-kv-cache.py).
+- **B2 — Long-Context Throughput Anomaly:** Analysis of the `batch=24 -> 32 -> 48` throughput drop and a two-wave concurrency-cap prediction. See [b2-long-context-throughput-anomaly.md](partB-serving-capacity-throughput/b2-long-context-throughput-anomaly.md) and [b2-throughput-anomaly.py](partB-serving-capacity-throughput/scripts/b2-throughput-anomaly.py).
+- **B3 — Throughput vs. Output Goodput Reconciliation:** Audit of `REPORT_v0.md` Section 2 and two independent derivations of batch-24 output goodput. See [b3-throughput-vs-output-goodput.md](partB-serving-capacity-throughput/b3-throughput-vs-output-goodput.md) and [b3-goodput-reconciliation.py](partB-serving-capacity-throughput/scripts/b3-goodput-reconciliation.py).
+- **B4 — Serving-Stack Monitoring Counter:** Primary `recomputed_prefill_tokens` counter and secondary `kv_swap_bytes_total` diagnostic in [b4-serving-stack-monitoring-counter.md](partB-serving-capacity-throughput/b4-serving-stack-monitoring-counter.md).
+
+### Part C — Product Decision Memo (Improving Conversational Responses Across Six Indian Languages: SFT vs. Rewriter vs. Prompt Engineering)
+- **C1 — Conversational Indic-Language Strategy Memo (Start here):** [partC-product-decision/c1-conversational-indic-language-strategy.md](partC-product-decision/c1-conversational-indic-language-strategy.md) (primary $\le 1$-page deliverable).
+- Evaluates SFT, a $\le 1$B inference-time rewriter, and prompt engineering under the assignment's GPU, reviewer, timeline, and \$0 external API constraints.
+
+---
+
+## Environment Setup & Reproduction
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+*(Dependencies pinned in [requirements.txt](requirements.txt).)*
 
-## Reproducing Part A
-
-1. **A1 — Download and preprocess FLORES-200 `devtest` (`eng`, `hin`, `kan`, `tam`):**
-   ```bash
-   python3 partA/scripts/prepare_corpus.py
-   ```
-   This downloads `https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz` (`CC-BY-SA-4.0`) to `partA/data/raw/`, verifies its SHA-256 checksum, extracts the four `devtest` files into `partA/data/raw/flores200_devtest/`, and writes minimally preprocessed files (`strip()` + `NFC` normalization) to `partA/data/processed/`.
-
-2. **A2 — Run isolated audit experiments on `starter_kit_original/fertility.py`:**
-   ```bash
-   python3 partA/scripts/audit_fertility.py
-   ```
-   Outputs `partA/results/a2_audit_results.json`.
-
-3. **A3 — Run multi-tokenizer, multi-denominator benchmark:**
-   ```bash
-   python3 partA/scripts/benchmark_tokenizers.py
-   ```
-   Outputs `partA/results/a3_tokenizer_comparison.json` and `partA/results/a3_tokenizer_comparison.csv`.
-
-## Reproducing Part B
-
+**Reproduce Part A:**
 ```bash
-python3 partB/scripts/calculate_kv_cache.py
-python3 partB/scripts/analyze_b2.py
-python3 partB/scripts/analyze_b3.py
+python3 partA-tokenizer-audit/scripts/a1-prepare-corpus.py        # A1: download & preprocess FLORES-200 devtest
+python3 partA-tokenizer-audit/scripts/a2-audit-fertility.py       # A2: run isolated fertility.py audit experiments
+python3 partA-tokenizer-audit/scripts/a3-benchmark-tokenizers.py  # A3: run multi-tokenizer, multi-denominator benchmark
 ```
 
-## Dataset Licensing & Git Exclusions
+**Reproduce Part B:**
+```bash
+python3 partB-serving-capacity-throughput/scripts/b1-calculate-kv-cache.py    # B1: KV-cache memory & bench_log.csv check
+python3 partB-serving-capacity-throughput/scripts/b2-throughput-anomaly.py            # B2: long-context anomaly & reported_tok_s check
+python3 partB-serving-capacity-throughput/scripts/b3-goodput-reconciliation.py            # B3: batch-24 goodput & REPORT_v0.md audit
+```
 
-- **Included in Git:** `partA/data/processed/{eng,hin,kan,tam}.txt`, `partA/data/corpus_metadata.json`, and `partA/data/corpus_notes.md`, with `CC-BY-SA-4.0` attribution to Meta AI / NLLB (`FLORES-200`).
-- **Excluded from Git (`.gitignore`):** `partA/data/raw/` (the 25.6 MB `flores200_dataset.tar.gz` archive and extracted raw files), `.venv/`, `__pycache__/`, and `.DS_Store`. Run `python3 partA/scripts/prepare_corpus.py` to regenerate `partA/data/raw/` locally.
+---
 
-## Working Rules
+## Dataset Licensing, Git Exclusions & Key Limitations
 
-- `starter_kit_original/` is kept completely untouched as the reference baseline.
-- Every bug or flaw claimed in Part A or Part B is backed by an exact command, measured before/after numbers, and an explanation of the delta.
-- All results are recorded chronologically in `NOTEBOOK.md` as experiments are run.
+- **Included in Git:** `partA-tokenizer-audit/data/processed/{eng,hin,kan,tam}.txt`, `partA-tokenizer-audit/data/corpus_metadata.json`, and `partA-tokenizer-audit/a1-corpus-and-preprocessing.md` with `CC-BY-SA-4.0` attribution to Meta AI / NLLB (`FLORES-200`).
+- **Excluded via `.gitignore`:** `partA-tokenizer-audit/data/raw/` (the 25.6 MB `flores200_dataset.tar.gz` archive and raw extracted files; regenerated by `a1-prepare-corpus.py`), `.venv/`, `__pycache__/`, and `.DS_Store`.
+- **Key limitations:** FLORES-200 is formal Wikimedia prose rather than casual chat; FLAM's own `FLM-4B-Instruct` tokenizer and live serving-stack counters are not accessible here, so production cost ratios and Part B4 diagnostics require validation on FLAM's deployed stack.
+
+---
 
 ## Status
 
-- [x] Initialized repository and inspected `AI_Intern_Assignment_2026.pdf` and `starter_kit`
-- [x] Part A1: Built and verified FLORES-200 `devtest` parallel corpus (`eng`, `hin`, `kan`, `tam`)
-- [x] Part A2: Audited `fertility.py` with isolated experiments (`partA/audit_findings.md`)
-- [x] Part A3: Multi-tokenizer & multi-denominator analysis (`partA/a3_analysis.md`)
-- [x] Part A4: Recommendation Memo (`partA/memo.md`)
-- [x] Part B (B1–B4): KV-cache capacity, B2 anomaly, B3 goodput, and B4 counter selection
-- [ ] Part C: Decision Memo
+- [x] Part A (A1–A4): Tokenizer audit, multi-tokenizer benchmark, and recommendation memo
+- [x] Part B (B1–B4): KV-cache capacity, throughput anomaly, goodput reconciliation, and counter selection
+- [x] Part C: Product decision memo ([partC-product-decision/c1-conversational-indic-language-strategy.md](partC-product-decision/c1-conversational-indic-language-strategy.md))

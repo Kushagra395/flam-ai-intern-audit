@@ -1,6 +1,6 @@
 # Part B2 — Long-Context Throughput Anomaly Analysis
 
-All measurements below come from `starter_kit_original/bench/bench_log.csv` and `starter_kit_original/bench/model_spec.md`, reproduced via `partB/scripts/analyze_b2.py`.
+All measurements below come from `starter_kit_original/bench/bench_log.csv` and `starter_kit_original/bench/model_spec.md`, reproduced via `partB-serving-capacity-throughput/scripts/b2-throughput-anomaly.py`.
 
 ---
 

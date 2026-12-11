@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-prepare_corpus.py -- Download, verify, and preprocess FLORES-200 devtest
+a1-prepare-corpus.py -- Download, verify, and preprocess FLORES-200 devtest
 for English, Hindi, Kannada, and Tamil.
 
-Preserves the raw downloaded archive and extracted files under partA/data/raw/
-and writes minimally preprocessed files (strip + NFC) to partA/data/processed/.
+Preserves the raw downloaded archive and extracted files under partA-tokenizer-audit/data/raw/
+and writes minimally preprocessed files (strip + NFC) to partA-tokenizer-audit/data/processed/.
 """
 
 import argparse
@@ -162,7 +162,7 @@ def main() -> None:
         "--data-dir",
         type=Path,
         default=Path(__file__).resolve().parents[1] / "data",
-        help="Base data directory (default: partA/data)",
+        help="Base data directory (default: partA-tokenizer-audit/data)",
     )
     parser.add_argument("--force-download", action="store_true")
     parser.add_argument("--seed", type=int, default=42)

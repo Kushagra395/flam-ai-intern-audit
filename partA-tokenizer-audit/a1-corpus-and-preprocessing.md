@@ -7,7 +7,7 @@
 - **Archive Size:** 25,585,843 bytes (~24.4 MiB)
 - **Archive SHA-256:** `b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6`
 - **License:** Creative Commons Attribution-ShareAlike 4.0 International (`CC-BY-SA-4.0`, https://creativecommons.org/licenses/by-sa/4.0/)
-- **Attribution:** Meta AI / No Language Left Behind (NLLB) team, *FLORES-200* evaluation benchmark (`facebookresearch/flores`). Because `CC-BY-SA-4.0` requires attribution and ShareAlike on redistributed derivatives, the raw 25.6 MB archive is excluded from Git via `.gitignore` and can be re-fetched deterministically with `partA/scripts/prepare_corpus.py`, while the 4 extracted `devtest` files and metadata carry full attribution here.
+- **Attribution:** Meta AI / No Language Left Behind (NLLB) team, *FLORES-200* evaluation benchmark (`facebookresearch/flores`). Because `CC-BY-SA-4.0` requires attribution and ShareAlike on redistributed derivatives, the raw 25.6 MB archive is excluded from Git via `.gitignore` and can be re-fetched deterministically with `partA-tokenizer-audit/scripts/a1-prepare-corpus.py`, while the 4 extracted `devtest` files and metadata carry full attribution here.
 
 ### Why FLORES-200 `devtest`?
 - **True sentence alignment:** Unlike `starter_kit_original/corpus_sample/`, where `eng_sample.txt` and `hin_sample.txt` are not parallel translations, FLORES-200 `devtest` provides 1,012 human-translated sentences aligned line-by-line across all target languages.
@@ -17,7 +17,7 @@
 
 ## 2. Preprocessing
 
-Raw files are preserved untouched in `partA/data/raw/flores200_devtest/`. Minimal preprocessing was applied into `partA/data/processed/{eng,hin,kan,tam}.txt`:
+Raw files are preserved untouched in `partA-tokenizer-audit/data/raw/flores200_devtest/`. Minimal preprocessing was applied into `partA-tokenizer-audit/data/processed/{eng,hin,kan,tam}.txt`:
 1. Strip leading/trailing whitespace (`line.strip()`).
 2. Normalize Unicode to `NFC` (`unicodedata.normalize("NFC", line)`).
 3. **No** lowercasing and **no** internal whitespace collapsing were applied to the stored files so that Part A2 can independently measure the effect of those operations in `fertility.py`.
@@ -30,7 +30,7 @@ Lines modified during preprocessing:
 
 ## 3. Measured Corpus Statistics
 
-All statistics below were measured directly on `partA/data/processed/*.txt` via `partA/scripts/prepare_corpus.py` (`corpus_metadata.json`):
+All statistics below were measured directly on `partA-tokenizer-audit/data/processed/*.txt` via `partA-tokenizer-audit/scripts/a1-prepare-corpus.py` (`corpus_metadata.json`):
 
 | Lang | FLORES Code | Lines | Whitespace Words | Unicode Codepoints | Grapheme Clusters | UTF-8 Bytes | Avg Words/Line | Avg Graphemes/Line |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ All statistics below were measured directly on `partA/data/processed/*.txt` via 
 
 ## 4. Alignment Verification
 
-Deterministic spot-checks (`seed=42`, 5 sampled 0-based line indices: `25, 114, 281, 654, 759`) confirmed identical semantic content across all 4 languages (saved in `partA/data/corpus_metadata.json`). For example, line `281` translates *"Although three people were inside the house when the car impacted it, none of them were hurt."* across English, Hindi, Kannada, and Tamil. (Note: line `281` in Kannada also contains double spaces in the source translation, which we intentionally preserved.)
+Five sampled sentence indices (`seed=42`, 0-based indices `25, 114, 281, 654, 759`) were manually inspected and found semantically aligned across all 4 languages (saved in `partA-tokenizer-audit/data/corpus_metadata.json`). This is a sanity check, not a full-corpus alignment validation of all 1,012 sentences. For example, line `281` translates *"Although three people were inside the house when the car impacted it, none of them were hurt."* across English, Hindi, Kannada, and Tamil. (Note: line `281` in Kannada also contains double spaces in the source translation, which we intentionally preserved.)
 
 ## 5. Domain & Limitations (What This Corpus Cannot Tell Us)
 

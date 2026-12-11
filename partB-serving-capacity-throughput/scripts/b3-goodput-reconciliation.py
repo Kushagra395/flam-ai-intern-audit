@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-analyze_b3.py -- Part B3: Audit REPORT_v0.md Section 2 throughput claims
+b3-goodput-reconciliation.py -- Part B3: Audit REPORT_v0.md Section 2 throughput claims
 and derive honest output goodput for batch=24 (prompt_len=3584, gen_len=512)
 using two independent methods.
 """

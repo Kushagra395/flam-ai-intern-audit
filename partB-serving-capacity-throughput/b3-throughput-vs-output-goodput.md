@@ -1,6 +1,6 @@
 # Part B3 — Goodput Reconciliation
 
-All source rows come from `starter_kit_original/bench/bench_log.csv` and `starter_kit_original/REPORT_v0.md`. Calculations are reproduced by `partB/scripts/analyze_b3.py`.
+All source rows come from `starter_kit_original/bench/bench_log.csv` and `starter_kit_original/REPORT_v0.md`. Calculations are reproduced by `partB-serving-capacity-throughput/scripts/b3-goodput-reconciliation.py`.
 
 ---
 
@@ -46,9 +46,9 @@ $$\text{Output goodput} = 1607.4 \times 0.125 = \mathbf{200.9250\text{ tok/s}} \
 
 - **Combined throughput (`reported_tok_s`):** Counts every token touched by the model — both the prompt tokens you send in (prefill) and the new tokens the model generates (decode).
 - **Goodput (output tokens/s):** Counts only the **newly generated tokens** delivered to users per second (`num_requests * gen_len / wall_clock_s`).
-- **Why long prompts look deceptively fast:** During prefill, the GPU processes all `3,584` prompt tokens in parallel in a single forward pass (`ttft_ms_p50 = 500.5 ms` at batch 24, `>7,100` prompt tok/s/req burst), which is compute-bound and very fast. During decode, each new token requires a separate memory-bandwidth-bound step reading the model weights and the entire `3,584+`-token KV cache (`itl_ms_p50 = 96.07 ms` at batch 24). Adding `3,584` fast prefill tokens into the same numerator as `512` slow decode tokens inflates `reported_tok_s` by `8×` (`1,607.4` vs `200.92 tok/s`), hiding the fact that longer prompts actually **reduce** decode goodput (`163.94` vs `294.46 tok/s` at batch 16).
+- **Why long prompts look deceptively fast:** Prefill uses parallel computation across the `3,584` prompt token positions (`ttft_ms_p50 = 500.5 ms` at batch 24), which is compute-bound and achieves high token throughput. By contrast, autoregressive decoding generates tokens sequentially, with each step reading the model weights and accumulated KV cache (`itl_ms_p50 = 96.07 ms` at batch 24). Adding `3,584` fast prefill tokens into the same numerator as `512` slower decode tokens inflates `reported_tok_s` by `8×` (`1,607.4` vs `200.92 tok/s`), masking the fact that the `3584/512` sweep delivers lower output goodput than the `512/256` sweep (`163.94` vs `294.46 tok/s` at batch 16).
 
 ## 4. What `REPORT_v0.md` Should Have Said
 
-- Longer prompts **reduce** output goodput per L4 (`163.9 tok/s` at `3584/512` vs `294.5 tok/s` at `512/256` at batch 16) because larger KV caches slow down memory-bound decode.
+- The `3584/512` sweep shows lower output goodput (`163.9 tok/s` vs `294.5 tok/s` at batch 16) and higher inter-token latency (`77.20 ms` vs `48.33 ms`), consistent with additional KV-cache/decode overhead—though KV-cache size is not proven to be the sole cause because both `prompt_len` (`3584` vs `512`) and `gen_len` (`512` vs `256`) differ between the two sweeps.
 - For `4,096`-token requests on one L4, peak output goodput is **`~200.9 tok/s`** at `batch_size = 24` (`1,607.4` combined tok/s); pushing batch size to `32` or `48` saturates the 25-sequence KV cache, triggers preemptions, and **degrades** output goodput to `173.0` and `162.3 tok/s`.

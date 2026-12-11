@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-calculate_kv_cache.py -- Part B1: Derive KV-cache bytes/token, memory per
+b1-calculate-kv-cache.py -- Part B1: Derive KV-cache bytes/token, memory per
 4096-token sequence, and max concurrent sequences from model_spec.md, then
 check predictions against bench_log.csv.
 """

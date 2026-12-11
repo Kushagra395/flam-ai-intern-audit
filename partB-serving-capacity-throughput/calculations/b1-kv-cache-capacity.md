@@ -1,6 +1,6 @@
 # Part B1 — KV-Cache Memory & Concurrent Sequence Capacity
 
-All hardware and model parameters below come from `starter_kit_original/bench/model_spec.md`, and all load-test measurements come from `starter_kit_original/bench/bench_log.csv`. Arithmetic is reproduced by `partB/scripts/calculate_kv_cache.py`.
+All hardware and model parameters below come from `starter_kit_original/bench/model_spec.md`, and all load-test measurements come from `starter_kit_original/bench/bench_log.csv`. Arithmetic is reproduced by `partB-serving-capacity-throughput/scripts/b1-calculate-kv-cache.py`.
 
 ---
 
@@ -43,7 +43,7 @@ From `model_spec.md`:
 
 ### GB vs. GiB Ambiguity
 
-`model_spec.md` writes `24 GB` for the NVIDIA L4 and `~1.6 GB` for runtime overhead. In hardware specs, 24 GB GPUs actually have $24\text{ GiB}$ ($25.77\text{ GB}$) of VRAM, whereas `4.2 B` parameters is decimal ($4.2 \times 10^9$). Rather than hiding this ambiguity, the table below shows both interpretations:
+`model_spec.md` writes `24 GB` for the NVIDIA L4 and `~1.6 GB` for runtime overhead without explicitly establishing whether those `GB` figures use decimal ($10^9$) or binary GiB ($1024^3$) units (whereas `4.2 B` parameters is decimal, $4.2 \times 10^9$). Rather than assuming one convention, the table below shows both interpretations:
 
 | Interpretation | Usable VRAM ($0.92\times$) | Weights | Overhead | KV Budget | Exact 4096-tok Seqs | Max Whole Seqs |
 |---|---:|---:|---:|---:|---:|---:|

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-analyze_b2.py -- Part B2: Inspect bench_log.csv long-context throughput
+b2-throughput-anomaly.py -- Part B2: Inspect bench_log.csv long-context throughput
 anomaly (prompt_len=3584, gen_len=512) and verify what reported_tok_s measures.
 """
 

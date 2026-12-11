@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-audit_fertility.py -- Controlled, single-variable experiments to audit
+a2-audit-fertility.py -- Controlled, single-variable experiments to audit
 starter_kit_original/fertility.py under the Evidence Rule.
 
 Does NOT modify starter_kit_original/fertility.py.
@@ -20,8 +20,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 ORIG_SCRIPT = REPO_ROOT / "starter_kit_original" / "fertility.py"
 SAMPLE_ENG = REPO_ROOT / "starter_kit_original" / "corpus_sample" / "eng_sample.txt"
 SAMPLE_HIN = REPO_ROOT / "starter_kit_original" / "corpus_sample" / "hin_sample.txt"
-FLORES_DIR = REPO_ROOT / "partA" / "data" / "processed"
-FLORES_RAW_DIR = REPO_ROOT / "partA" / "data" / "raw" / "flores200_devtest"
+FLORES_DIR = REPO_ROOT / "partA-tokenizer-audit" / "data" / "processed"
+FLORES_RAW_DIR = REPO_ROOT / "partA-tokenizer-audit" / "data" / "raw" / "flores200_devtest"
 
 
 def run_original_cli(eng_path: Path, hin_path: Path) -> str:
@@ -251,7 +251,7 @@ def main() -> None:
         "fertility_diff": s2_nfc["fertility"] - s2_raw["fertility"],
     }
 
-    out_path = REPO_ROOT / "partA" / "results" / "a2_audit_results.json"
+    out_path = REPO_ROOT / "partA-tokenizer-audit" / "results" / "a2_audit_results.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Saved detailed audit results to {out_path}")

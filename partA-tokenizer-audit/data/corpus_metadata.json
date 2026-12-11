@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T16:15:31.102727+00:00",
+  "generated_at_utc": "2026-12-11T17:49:36.710053+00:00",
   "dataset": {
     "name": "FLORES-200 (NLLB public release)",
     "split": "devtest",
@@ -12,7 +12,7 @@
     "archive_doc_files": [
       {
         "archive_member": "./flores200_dataset/README",
-        "raw_path": "partA/data/raw/flores200_devtest/README"
+        "raw_path": "partA-tokenizer-audit/data/raw/flores200_devtest/README"
       }
     ]
   },
@@ -39,9 +39,9 @@
       "avg_codepoints_per_line": 152.303,
       "avg_graphemes_per_line": 98.542,
       "avg_utf8_bytes_per_line": 416.635,
-      "processed_path": "partA/data/processed/tam.txt",
+      "processed_path": "partA-tokenizer-audit/data/processed/tam.txt",
       "flores_code": "tam_Taml",
-      "raw_path": "partA/data/raw/flores200_devtest/tam_Taml.devtest",
+      "raw_path": "partA-tokenizer-audit/data/raw/flores200_devtest/tam_Taml.devtest",
       "archive_member": "./flores200_dataset/devtest/tam_Taml.devtest"
     },
     "kan": {
@@ -58,9 +58,9 @@
       "avg_codepoints_per_line": 136.39,
       "avg_graphemes_per_line": 89.299,
       "avg_utf8_bytes_per_line": 370.89,
-      "processed_path": "partA/data/processed/kan.txt",
+      "processed_path": "partA-tokenizer-audit/data/processed/kan.txt",
       "flores_code": "kan_Knda",
-      "raw_path": "partA/data/raw/flores200_devtest/kan_Knda.devtest",
+      "raw_path": "partA-tokenizer-audit/data/raw/flores200_devtest/kan_Knda.devtest",
       "archive_member": "./flores200_dataset/devtest/kan_Knda.devtest"
     },
     "hin": {
@@ -77,9 +77,9 @@
       "avg_codepoints_per_line": 129.625,
       "avg_graphemes_per_line": 84.937,
       "avg_utf8_bytes_per_line": 333.438,
-      "processed_path": "partA/data/processed/hin.txt",
+      "processed_path": "partA-tokenizer-audit/data/processed/hin.txt",
       "flores_code": "hin_Deva",
-      "raw_path": "partA/data/raw/flores200_devtest/hin_Deva.devtest",
+      "raw_path": "partA-tokenizer-audit/data/raw/flores200_devtest/hin_Deva.devtest",
       "archive_member": "./flores200_dataset/devtest/hin_Deva.devtest"
     },
     "eng": {
@@ -96,9 +96,9 @@
       "avg_codepoints_per_line": 130.401,
       "avg_graphemes_per_line": 130.401,
       "avg_utf8_bytes_per_line": 130.53,
-      "processed_path": "partA/data/processed/eng.txt",
+      "processed_path": "partA-tokenizer-audit/data/processed/eng.txt",
       "flores_code": "eng_Latn",
-      "raw_path": "partA/data/raw/flores200_devtest/eng_Latn.devtest",
+      "raw_path": "partA-tokenizer-audit/data/raw/flores200_devtest/eng_Latn.devtest",
       "archive_member": "./flores200_dataset/devtest/eng_Latn.devtest"
     }
   },
