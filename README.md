@@ -19,11 +19,12 @@ flam-ai-intern-audit/
 │   ├── a3_analysis.md        # Part A3 multi-tokenizer & denominator analysis
 │   └── memo.md               # Part A4 recommendation memo (<= 1 page)
 ├── partB/
-│   ├── scripts/              # KV-cache and throughput/goodput verification scripts
-│   ├── calculations/         # Step-by-step arithmetic derivations
-│   └── analysis.md           # Part B1-B4 written analysis
-└── partC/
-    └── memo.md               # Part C decision memo (<= 1 page)
+│   ├── calculations/         # b1_kv_cache.md
+│   ├── scripts/              # calculate_kv_cache.py, analyze_b2.py, analyze_b3.py
+│   ├── analysis_b2.md        # Part B2 long-context throughput anomaly
+│   ├── analysis_b3.md        # Part B3 goodput reconciliation
+│   └── analysis_b4.md        # Part B4 serving-stack counter selection
+└── partC/                    # Pending Part C decision memo
 ```
 
 ## Environment Setup
@@ -54,6 +55,14 @@ pip install -r requirements.txt
    ```
    Outputs `partA/results/a3_tokenizer_comparison.json` and `partA/results/a3_tokenizer_comparison.csv`.
 
+## Reproducing Part B
+
+```bash
+python3 partB/scripts/calculate_kv_cache.py
+python3 partB/scripts/analyze_b2.py
+python3 partB/scripts/analyze_b3.py
+```
+
 ## Dataset Licensing & Git Exclusions
 
 - **Included in Git:** `partA/data/processed/{eng,hin,kan,tam}.txt`, `partA/data/corpus_metadata.json`, and `partA/data/corpus_notes.md`, with `CC-BY-SA-4.0` attribution to Meta AI / NLLB (`FLORES-200`).
@@ -72,5 +81,5 @@ pip install -r requirements.txt
 - [x] Part A2: Audited `fertility.py` with isolated experiments (`partA/audit_findings.md`)
 - [x] Part A3: Multi-tokenizer & multi-denominator analysis (`partA/a3_analysis.md`)
 - [x] Part A4: Recommendation Memo (`partA/memo.md`)
-- [ ] Part B: Capacity Reconciliation (B1–B4)
+- [x] Part B (B1–B4): KV-cache capacity, B2 anomaly, B3 goodput, and B4 counter selection
 - [ ] Part C: Decision Memo

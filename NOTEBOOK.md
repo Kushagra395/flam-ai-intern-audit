@@ -124,3 +124,93 @@ python3 partA/scripts/audit_fertility.py
 - Explicitly noted that `FLM-4B-Instruct`'s actual 128k tokenizer has not been tested here, recommended benchmarking it on FLORES-200 + 1,000 sampled production turns per language, and selected **p50/p95 total tokens per completed turn by detected language** as the production monitoring metric.
 
 **Next:** Wait for approval to begin Part B (Capacity Reconciliation).
+
+---
+
+## 2026-12-11 — Part B1: KV-Cache Capacity Reconciliation
+
+**Hypothesis:** Deriving KV-cache memory per token and per 4,096-token sequence from `starter_kit_original/bench/model_spec.md` will predict the exact concurrency ceiling where `preempted_seqs > 0` begins in `starter_kit_original/bench/bench_log.csv`.
+
+**Method:**
+- Derived `KV bytes/token = 2 (K,V) * 28 layers * 8 KV_heads * 128 head_dim * 2 bytes (fp16) = 114,688 bytes/token` (`112 KiB/token`), and `469,762,048 bytes` (`448 MiB`, `0.4375 GiB`, `0.4698 GB`) per 4,096-token sequence.
+- Evaluated both decimal-GB (`24e9` VRAM, `8.4e9` weights, `1.6e9` overhead -> `12.08e9` bytes KV budget) and binary-GiB (`24 GiB` VRAM -> `28` or `29` sequences) interpretations in `partB/scripts/calculate_kv_cache.py`.
+
+**Command:**
+```bash
+python3 partB/scripts/calculate_kv_cache.py
+```
+
+**Result:**
+- Decimal-GB budget yields `25.715` 4,096-token sequences (**25** whole concurrent sequences).
+- Checking against `bench_log.csv`:
+  - Long-context (`prompt_len=3584, gen_len=512`, total `4096`): `batch=4, 8, 16, 24` match predicted `kv_cache_util` (`0.156, 0.311, 0.622, 0.933` vs `0.16, 0.31, 0.62, 0.93`, `preempted_seqs=0`). At `batch=32` and `48`, `kv_cache_util` plateaus at `0.97` and `preempted_seqs` jumps to `7` and `23`.
+  - Short-context (`512+256=768`): stays unsaturated up to `batch=64` (`kv_cache_util=0.47` vs predicted `0.467`, `preempted_seqs=0`), so it corroborates the per-token KV size / ~12.08 GB budget in the unsaturated regime but does not test the 4,096-token concurrency limit.
+
+**Interpretation:**
+- The long-context rows are consistent with the decimal-GB estimate (**25** max concurrent 4,096-token sequences). Note that `model_spec.md` defines `preempted_seqs` as sequences preempted at least once, so `batch_size - preempted_seqs` (`25` in both `batch=32` and `batch=48`) is not by definition a direct count of simultaneously resident sequences, though it is consistent with a ~25-sequence residency ceiling alongside `kv_cache_util = 0.97` (`25 / 25.715 = 0.972`).
+
+**Next:** Wait for review before starting B2.
+
+---
+
+## 2026-12-11 — Part B2: Long-Context Throughput Anomaly
+
+**Hypothesis:** The throughput drop at `batch=32` and `batch=48` in the `prompt_len=3584, gen_len=512` sweep is driven by KV-cache saturation (`kv_cache_util = 0.97`) and scheduler preemption (`preempted_seqs = 7, 23`), and `reported_tok_s` includes both prompt and generated tokens.
+
+**Method:**
+- Wrote `partB/scripts/analyze_b2.py` to compare `reported_tok_s` against `(num_requests * (prompt_len + gen_len)) / wall_clock_s` and `(num_requests * gen_len) / wall_clock_s` across all 13 rows of `bench_log.csv`, and to inspect latency/preemption columns across the `3584/512` sweep.
+
+**Command:**
+```bash
+python3 partB/scripts/analyze_b2.py
+```
+
+**Result:**
+- Across all 13 rows, `reported_tok_s` matches `(in + out) / wall_clock_s` within `±0.19 tok/s`.
+- In the `3584/512` sweep, `reported_tok_s` peaks at `batch=24` (`1,607.4 tok/s`, `preempted_seqs=0`, `kv_cache_util=0.93`, `ttft_ms_p50=500.5 ms`) and drops at `batch=32` (`1,384.0 tok/s`, `-13.9%`, `preempted_seqs=7`, `kv_cache_util=0.97`, `ttft_ms_p50=636.9 ms`) and `batch=48` (`1,298.5 tok/s`, `-19.2%`, `preempted_seqs=23`, `kv_cache_util=0.97`, `ttft_ms_p50=955.4 ms`).
+
+**Interpretation:**
+- Exceeding the ~25-sequence KV-cache ceiling is strongly correlated with preemptions and the throughput drop; eviction-driven prefill recomputation or CPU-GPU KV swapping is the likely mechanism (distinguishing them requires a serving-stack counter in B4).
+- Capping `max_num_seqs = 24` (queuing excess requests into two clean 24-sequence waves for a 48-request burst) is predicted to cut total burst wall-clock time from `151.41 s` to `~122.32 s` (`-19.2%`), raise combined throughput from `1,298.5` to `~1,607.3 tok/s` (`+23.8%`), and raise output throughput from `162.3` to `~200.9 tok/s` (`+23.8%`), with `0` preemptions. Per-request `e2e_ms_p95` under queueing cannot be reliably predicted from `wall_clock_s` alone (logged `e2e_ms_p95 = 69.22 s` at `batch=24` already exceeds `wall_clock_s = 61.16 s`) and must be measured in a controlled test.
+
+**Next:** Wait for review before starting B3.
+
+---
+
+## 2026-12-11 — Part B3: Goodput Reconciliation
+
+**Hypothesis:** `REPORT_v0.md`'s two claims (longer prompts improve throughput; batch 48 reaches ~3,200 tok/s) both stem from reading `reported_tok_s` (combined input+output tokens/s) as if it were generated output goodput, and linearly extrapolating past the 25-sequence KV-cache ceiling.
+
+**Method:**
+- Wrote `partB/scripts/analyze_b3.py` to compare batch 16 (`512/256` vs `3584/512`), batch 24 vs batch 48, and derive honest output goodput for `batch=24 (3584/512)` via two independent methods: `(24 * 512) / wall_clock_s` and `reported_tok_s * (512 / (3584 + 512))`.
+
+**Command:**
+```bash
+python3 partB/scripts/analyze_b3.py
+```
+
+**Result:**
+- Batch 16 output goodput: `294.46 tok/s` (`512/256`) vs `163.94 tok/s` (`3584/512`) -> **`-44.3%`** lower output goodput on long prompts, despite `reported_tok_s` rising `+48.5%` (`883.2 -> 1311.4`).
+- Batch 24 (`3584/512`) honest goodput:
+  - Method 1: `(24 * 512) / 61.16 = 200.9156 tok/s`
+  - Method 2: `1607.4 * (512 / 4096) = 200.9250 tok/s` (0.0047% rounding diff).
+- Batch 48 (`3584/512`): `reported_tok_s = 1298.5` (`162.31` output tok/s, `23` preemptions) vs `REPORT_v0.md`'s `~3200 tok/s` claim.
+
+**Interpretation:**
+- `reported_tok_s` includes parallel prefill tokens, which inflates long-prompt numbers (`8x` higher than output goodput at `3584/512`). Capacity planning should use `~200.9 output tok/s` at `batch=24` rather than extrapolating `reported_tok_s` linearly.
+
+**Next:** Wait for review before starting B4.
+
+---
+
+## 2026-12-11 — Part B4: Serving-Stack Counter Selection
+
+**Goal:** Identify one primary serving-stack counter to confirm the B2 mechanism and distinguish KV eviction + prefill recomputation from CPU-GPU KV swapping.
+
+**Reasoning:**
+- Selected **Recomputed Prefill Tokens** (`engine_processed_prompt_tokens - submitted_prompt_tokens`, unit: `tokens` or ratio to submitted prompt tokens), segmented by `batch_size` and `prompt_len`, with both terms measured over the same request scope and window (`submitted_prompt_tokens` counts each original prompt once; `engine_processed_prompt_tokens` includes repeated prefills). Neither counter is confirmed to exist in FLAM's current stack.
+- At `batch=24` (`3584/512`, `preempted_seqs=0`), expected recomputed tokens = `0` (`1.00x` submitted).
+- At `batch=32` (`preempted_seqs=7`) and `batch=48` (`preempted_seqs=23`), under the conditional assumption of 1x full `3,584`-token recomputation per preempted sequence, recomputed tokens would be `~25,088` (`~1.22x`) and `~82,432` (`~1.48x`)—though actual values could be higher, lower, or `0` depending on scheduler behavior.
+- A zero recomputation count (if properly instrumented) weakens the recomputation hypothesis without automatically proving CPU-GPU swapping; a secondary diagnostic (**KV-cache CPU-GPU swap bytes**, in `bytes`/`GB`) is needed to test for swapping, and if both are `0`, the cause remains unresolved by these counters.
+
+**Next:** Wait for review of B4 (and Part B overall) before starting Part C.

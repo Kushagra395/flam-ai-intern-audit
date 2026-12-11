@@ -39,7 +39,7 @@ Full machine-readable outputs are in `partA/results/a3_tokenizer_comparison.json
 - **Hindi:** `200,688` (`gpt2`) $\to$ `38,221` (`xlm-roberta-base`, **5.25× fewer**) $\to$ `35,554` (`sarvam-2b-v0.5`, **5.64× fewer**).
 - **Kannada:** `367,366` (`gpt2`) $\to$ `41,459` (`xlm-roberta-base`, **8.86× fewer**) $\to$ `38,153` (`sarvam-2b-v0.5`, **9.63× fewer**).
 - **Tamil:** `420,171` (`gpt2`) $\to$ `41,354` (`xlm-roberta-base`, **10.16× fewer**) $\to$ `36,386` (`sarvam-2b-v0.5`, **11.55× fewer**).
-- **English trade-off:** `sarvam-2b-v0.5` uses `+16.2%` more English tokens than `gpt2` (`31,421` vs `27,044`), because a 64k vocabulary shared across 11 languages allocates fewer merges to English than an English-only 50k vocabulary.
+- **English trade-off:** `sarvam-2b-v0.5` uses `+16.2%` more English tokens than `gpt2` (`31,421` vs `27,044`), plausibly because a 64k vocabulary shared across 11 languages allocates fewer merges to English than an English-only 50k vocabulary (though we did not inspect Sarvam's merge table directly).
 
 ---
 

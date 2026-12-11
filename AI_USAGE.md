@@ -60,3 +60,41 @@ This file tracks how I used Antigravity (AI assistant) during this assignment, d
   - Reviewed `partA/memo.md` for length, tone, separation of measured facts vs. recommendations, and requested the final consistency and Git-readiness checks.
 - **Decisions I made myself:**
   - Chose `p50/p95 total tokens per completed turn by detected language` (with a proposed initial `1.5×–2.0×` calibration threshold across comparable task categories) as the production monitoring metric and froze Part A before starting Part B.
+
+## 2026-12-11 — Part B1: KV-Cache Capacity Calculation
+
+- **Where AI helped / executed:**
+  - Derived the KV-cache arithmetic (`114,688` bytes/token, `448 MiB`/sequence), wrote and executed `partB/scripts/calculate_kv_cache.py`, and drafted `partB/calculations/b1_kv_cache.md`.
+- **What AI suggested:**
+  - Suggested showing both decimal-GB (`25` sequences) and binary-GiB (`28`–`29` sequences) interpretations transparently and checking all 13 rows of `bench_log.csv` against predicted utilization.
+- **Where AI needed correction:**
+  - AI initially grouped all 13 benchmark rows as validating the 25-sequence limit and labeled `batch_size - preempted_seqs` as "resident sequences". On review, I separated short-context (`768`-token) from long-context (`4,096`-token) validation and qualified `batch_size - preempted_seqs` as consistent with—rather than defined as—resident sequences.
+- **What I personally reviewed:**
+  - Reviewed the KV-cache arithmetic, script output, and `bench_log.csv` reconciliation, and approved B1 after the precision corrections.
+
+## 2026-12-11 — Part B2: Long-Context Throughput Anomaly
+
+- **Where AI helped / executed:**
+  - Wrote and ran `partB/scripts/analyze_b2.py` to verify `reported_tok_s` against `(in+out)/wall_clock_s` across all 13 rows and analyze the `3584/512` sweep.
+  - Drafted `partB/analysis_b2.md` with the preemption/recomputation mechanism and `max_num_seqs = 24` quantitative prediction.
+- **Where AI needed correction:**
+  - AI initially predicted `e2e_ms_p95 ~ 122 s` for the queued two-wave scenario, conflating total burst wall-clock time with per-request p95 latency. On review, I removed the numerical `e2e_ms_p95` prediction and framed recomputation/swapping strictly as a likely mechanism pending B4 instrumentation.
+- **What I personally reviewed:**
+  - Reviewed the B2 script outputs, the two-wave throughput prediction, and approved B2 after the latency and mechanism revisions.
+
+## 2026-12-11 — Part B3: Goodput Reconciliation
+
+- **Where AI helped / executed:**
+  - Wrote and ran `partB/scripts/analyze_b3.py` to audit `REPORT_v0.md` Section 2 and compute batch-24 output goodput via both independent methods (`200.92` and `200.93 tok/s`).
+  - Drafted `partB/analysis_b3.md`.
+- **What I personally reviewed:**
+  - Reviewed the two independent goodput derivations and `REPORT_v0.md` audit, and approved B3.
+
+## 2026-12-11 — Part B4: Serving-Stack Counter Selection
+
+- **Where AI helped / executed:**
+  - Drafted `partB/analysis_b4.md` recommending `Recomputed Prefill Tokens` (`engine_processed_prompt_tokens - submitted_prompt_tokens`) as the primary counter and `kv_swap_bytes_total` as the secondary diagnostic.
+- **Where AI needed correction:**
+  - AI initially treated `preempted_seqs * 3584` (`25,088` and `82,432`) as a guaranteed lower bound and implied that zero recomputed/swap counts meant scheduler/host overhead. Revised to frame those numbers strictly as conditional estimates, define identical request/window scope for both token counters, and leave unresolved zero/zero cases open.
+- **What I personally reviewed:**
+  - Reviewed the measurement logic and requested the conditional-estimate and scope refinements in `partB/analysis_b4.md` and `NOTEBOOK.md`.
